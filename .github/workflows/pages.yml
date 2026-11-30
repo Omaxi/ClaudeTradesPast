@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - 'tradepast-source.zip'
+      - 'index.html'
+      - 'style.css'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
@@ -35,9 +37,10 @@ jobs:
           test -f tradepast-source.zip
           mkdir -p public
           unzip -q tradepast-source.zip -d public
-          test -f public/index.html
           test -f public/src/app.js
           test -f public/vendor/lw.js
+          cp index.html public/index.html
+          cp style.css public/style.css
       - name: Upload application artifact
         uses: actions/upload-pages-artifact@v3
         with:
