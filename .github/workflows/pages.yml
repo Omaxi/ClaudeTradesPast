@@ -7,6 +7,7 @@ on:
       - 'tradepast-source.zip'
       - 'index.html'
       - 'style.css'
+      - 'sw.js'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
@@ -41,6 +42,7 @@ jobs:
           test -f public/vendor/lw.js
           cp index.html public/index.html
           cp style.css public/style.css
+          cp sw.js public/sw.js
       - name: Upload application artifact
         uses: actions/upload-pages-artifact@v3
         with:
